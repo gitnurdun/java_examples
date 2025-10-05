@@ -1,0 +1,56 @@
+plugins {
+    id 'java'
+    id 'application'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // JUnit 5 for testing
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+    
+    // H2 Database for JDBC examples
+    implementation 'com.h2database:h2:1.4.200'
+    
+    // Use JUnit test framework
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+}
+
+application {
+    mainClass = 'ComprehensiveApplication'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Task to compile all examples
+task compileAllExamples(type: JavaCompile) {
+    source = fileTree('src')
+    classpath = configurations.compileClasspath
+    destinationDirectory = file('build/classes')
+    options.compilerArgs << '-Xlint:unchecked'
+}
+
+// Task to run HelloWorld example
+task runHelloWorld(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'HelloWorld'
+}
+
+// Task to run Comprehensive Application
+task runComprehensiveApp(type: JavaExec) {
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ComprehensiveApplication'
+}
